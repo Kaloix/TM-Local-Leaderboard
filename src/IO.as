@@ -204,6 +204,9 @@ Json::Value serializeLeaderboardEntry(const LeaderboardEntry&in entry)
         entryObj[IO_KEY::WAS_SESSION_BEST] = entry.m_WasSessionBest;
     if (entry.m_IsStarred)
         entryObj[IO_KEY::IS_STARRED] = entry.m_IsStarred;
+    if (entry.m_ReplayName != "")
+        entryObj[IO_KEY::REPLAY_NAME] = entry.m_ReplayName;
+
 
     // Checkpoints
     auto checkpoints = Json::Array();
@@ -274,6 +277,8 @@ LeaderboardEntry @deserializeLeaderboardEntry(const Json::Value&in entryObj)
         entry.m_WasSessionBest = entryObj[IO_KEY::WAS_SESSION_BEST];
     if (entryObj.HasKey(IO_KEY::IS_STARRED))
         entry.m_IsStarred = entryObj[IO_KEY::IS_STARRED];
+    if (entryObj.HasKey(IO_KEY::REPLAY_NAME))
+        entry.m_ReplayName = entryObj[IO_KEY::REPLAY_NAME];
 
     
     int timeFromStart = 0;
@@ -665,6 +670,7 @@ const string POSITION = "pos";
 const string POSITIONS = "pos";
 const string RANK = "r";
 const string REGION = "reg";
+const string REPLAY_NAME = "rn";
 const string SCORE_NUMBER = "scn";
 const string SESSION_NUMBER = "sen";
 const string SPEED = "s";

@@ -15,6 +15,12 @@ bool settingReadATCpTimes = true;
 [Setting name="Load reference ghosts" description="Load ghost for the estimated position of medals, no-respawn times, and custom times." category="Data"]
 bool settingReferenceGhosts = true;
 
+[Setting name="Replay auto save positions" description="Save the replay of the last run if it was within the top n positions." category="Data" min=0 max=100]
+uint settingDataSaveReplayPositions = 0;
+
+[Setting name="Replay auto save Copium" description="Save the replay of the last run if it it was a new fastest copium." category="Data"]
+bool settingDataSaveReplayCopium = false;
+
 // Category Leaderboard - Window
 [Setting name="Display Leaderboard Window" description="Show the leaderboard UI" category="Leaderboard - Window"]
 bool settingDisplayLeaderboardWindow = true;

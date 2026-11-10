@@ -68,6 +68,7 @@ void Init()
 
 void Shutdown()
 {
+    UnloadAllGhosts();
     UnloadHooks();
     LogDebug("Local Records plugin shutting down.");
 }
@@ -296,6 +297,8 @@ void OnPlayerFinish()
 void addNewRecord(const MLFeed::PlayerCpInfo_V4 @player)
 {
     g_State.m_Leaderboard.addNewestRun(player);
+    SaveReplayIf(g_State.m_Leaderboard.m_NewestRun);
+
     InitRows();
     SaveLeaderboard(g_State);
     Statistics::Update();
@@ -440,6 +443,8 @@ class State
     string m_PlayerWebServicesId = "";
 
     array<string> m_ActiveGhosts;
+    dictionary m_EntryIdToGhostId = dictionary();
+
     bool m_HidePb = false;
     string m_ActiveReplay = "";
     bool m_TogglingGhost = false;

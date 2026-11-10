@@ -640,6 +640,12 @@ class LeaderboardEntry
     bool m_WasSessionBest = false;
     bool m_IsStarred = false;
 
+    /**
+     * Name of the replay file.
+     * Null if no replay exists.
+     */
+    string m_ReplayName = "";
+
     array<RegionPositionData @> m_RegionPositions;
     array<RegionTimeData @> m_RegionTimes;
 

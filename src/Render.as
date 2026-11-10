@@ -270,6 +270,8 @@ void InitRows()
         }
     }
 
+    // Disable ghosts that are no longer shown in the leaderboard
+    context.DisableGhosts();
 }
 
 bool timeSort(const LeaderboardEntry @ const&in a, const LeaderboardEntry @ const&in b)
@@ -770,6 +772,13 @@ class InitRowsContext
     bool m_AddedSessionFastestRun = false;
     bool m_AddedNewestRun = false;
 
+    array<string> m_MissingReplayIds;
+
+    InitRowsContext()
+    {
+        m_MissingReplayIds = g_State.m_EntryIdToGhostId.GetKeys();
+    }
+
     void AddRecord(array<LeaderboardEntry @> &inout tableRows, LeaderboardEntry@ entry)
     {
         if (entry is null)
@@ -794,7 +803,15 @@ class InitRowsContext
             m_AddedNewestRun = true;
         }
 
+        const int index = m_MissingReplayIds.Find("" + entry.m_Id);
+        if (index >= 0)
+            m_MissingReplayIds.RemoveAt(index);
+
         tableRows.InsertLast(@entry);
+    }
+
+    void DisableGhosts() {
+        UnloadAllGhosts(m_MissingReplayIds);
     }
 
 }
