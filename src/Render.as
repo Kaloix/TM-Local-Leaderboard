@@ -371,7 +371,8 @@ void Render()
     }
 
     UI::PushFontSize(settingLeaderboardFontSize);
-    UI::SetNextWindowBgAlpha(settingLeaderboardBackgroundTransparency);
+    UI::PushStyleColor(UI::Col::WindowBg, settingLeaderboardBackgroundColor);
+    UI::PushStyleColor(UI::Col::Text, settingLeaderboardFontColor);
     UI::SetNextWindowSizeConstraints(-1, 0, -1, settingDisplayLeaderboardMaxSize);
 
     bool open = true;
@@ -454,6 +455,8 @@ void Render()
 
     UI::End();
 
+    UI::PopStyleColor(); // Font color
+    UI::PopStyleColor(); // Background color
     UI::PopFontSize();
 
     if (!open)
@@ -698,7 +701,8 @@ void RenderDetailsWindow()
         return;
 
     UI::PushFontSize(settingLeaderboardFontSize);
-    UI::SetNextWindowBgAlpha(settingLeaderboardBackgroundTransparency);
+    UI::PushStyleColor(UI::Col::WindowBg, settingLeaderboardBackgroundColor);
+    UI::PushStyleColor(UI::Col::Text, settingLeaderboardFontColor);
     UI::SetNextWindowSizeConstraints(-1, 0, -1, settingDisplayLeaderboardMaxSize);
 
     bool open = true;
@@ -710,6 +714,8 @@ void RenderDetailsWindow()
 
     UI::End();
 
+    UI::PopStyleColor(); // Font color
+    UI::PopStyleColor(); // Background color
     UI::PopFontSize();
 
     if (!open)
@@ -755,7 +761,7 @@ class LeaderboardRenderRow
 class LeaderboardRenderCell
 {
     string m_Value = "";
-    vec4 m_FontColor = vec4(1, 1, 1, 1);
+    vec4 m_FontColor = settingColorDefault;
 }
 
 class InitRowsContext
@@ -1088,8 +1094,13 @@ vec4 GetRowColor(const LeaderboardRenderRow &in renderRow)
     }
     else
     {
-        return vec4(1, 1, 1, 1);
+        return settingColorDefault;
     }
+}
+
+vec4 GetDisabledColor()
+{
+    return vec4(settingColorDefault.x * 0.66f, settingColorDefault.y * 0.66f, settingColorDefault.z * 0.66f, settingColorDefault.w);
 }
 
 vec4 GetDeltaColor(int delta)

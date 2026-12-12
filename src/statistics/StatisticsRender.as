@@ -26,7 +26,8 @@ class StatisticsRenderer
     void RenderWindow(const Statistics &in statistics)
     {
         UI::PushFontSize(settingStatisticFontSize);
-        UI::SetNextWindowBgAlpha(settingStatisticsBackgroundTransparency);
+        UI::PushStyleColor(UI::Col::WindowBg, settingStatisticsBackgroundColor);
+        UI::PushStyleColor(UI::Col::Text, settingStatisticsFontColor);
 
         bool open = true;
         if(UI::Begin("Local Records Statistics", open, m_WindowFlags))
@@ -35,6 +36,8 @@ class StatisticsRenderer
         }
         UI::End();
 
+        UI::PopStyleColor(); // Font color
+        UI::PopStyleColor(); // Background color
         UI::PopFontSize();
 
         if (!open)

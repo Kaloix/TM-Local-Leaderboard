@@ -163,7 +163,7 @@ void PrepareCurrentRunRows(CurrentRunRenderData &inout renderData)
             {
                 @cell = InitCell(row.m_Cells, cellIndex, cellIndex);
                 cell.m_Value = "" + (g_State.m_Leaderboard.GetSortedCheckpointRank(cp, comparisonCheckpointData, settingCurrentRunCheckpointPosition) + 1);
-                cell.m_FontColor = vec4(0.66f, 0.66f, 0.66f, 1.0f);
+                cell.m_FontColor = GetDisabledColor();
             }
 
             for (uint col = 0; col < g_AllCurrentRunColumns.Length; ++col)
@@ -174,7 +174,7 @@ void PrepareCurrentRunRows(CurrentRunRenderData &inout renderData)
                 {
                     @cell = InitCell(row.m_Cells, cellIndex, cellIndex);
                     column.PrepareValue(comparisonCheckpointData, cell);
-                    cell.m_FontColor = vec4(0.66f, 0.66f, 0.66f, 1.0f);
+                    cell.m_FontColor = GetDisabledColor();
                 }
                 if (column.m_ShowDelta)
                 {
@@ -184,7 +184,7 @@ void PrepareCurrentRunRows(CurrentRunRenderData &inout renderData)
                 {
                     @cell = InitCell(row.m_Cells, cellIndex, cellIndex);
                     cell.m_Value = "(" + (g_State.m_Leaderboard.GetSortedCheckpointRank(cp, comparisonCheckpointData, column.GetComparison()) + 1) + ")";
-                    cell.m_FontColor = vec4(0.66f, 0.66f, 0.66f, 1.0f);
+                    cell.m_FontColor = GetDisabledColor();
                 }
             }
         }
@@ -224,7 +224,7 @@ void UpdateCurrentCp(CurrentRunRenderData &inout renderData)
     {
         @cell = @GetCell(row.m_Cells, cellIndex, cellIndex);
         cell.m_Value = "";
-        cell.m_FontColor = vec4(1, 1, 1, 1);
+        cell.m_FontColor = settingColorDefault;
     }
 
     const auto now = Time::get_Now();
@@ -237,14 +237,14 @@ void UpdateCurrentCp(CurrentRunRenderData &inout renderData)
         {
             @cell = @GetCell(row.m_Cells, cellIndex, cellIndex);
             cell.m_Value = "";
-            cell.m_FontColor = vec4(1, 1, 1, 1);
+            cell.m_FontColor = settingColorDefault;
             column.PrepareValueCurrent(cp, now, speed, player, cell);
         }
         if (column.m_ShowDelta)
         {
             @cell = @GetCell(row.m_Cells, cellIndex, cellIndex);
             cell.m_Value = "";
-            cell.m_FontColor = vec4(1, 1, 1, 1);
+            cell.m_FontColor = settingColorDefault;
             if (comparisonCheckpointData !is null)
                 column.PrepareDeltaCurrent(cp, now, speed, player, comparisonCheckpointData, cell);
         }
@@ -252,7 +252,7 @@ void UpdateCurrentCp(CurrentRunRenderData &inout renderData)
         {
             @cell = @GetCell(row.m_Cells, cellIndex, cellIndex);
             cell.m_Value = "";
-            cell.m_FontColor = vec4(1, 1, 1, 1);
+            cell.m_FontColor = settingColorDefault;
         }
     }
 }
@@ -284,7 +284,8 @@ void renderCurrentRun()
     }
 
     UI::PushFontSize(settingCurrentRunFontSize);
-    UI::SetNextWindowBgAlpha(settingCurrentRunBackgroundTransparency);
+    UI::PushStyleColor(UI::Col::WindowBg, settingCurrentRunBackgroundColor);
+    UI::PushStyleColor(UI::Col::Text, settingCurrentRunFontColor);
     UI::SetNextWindowSizeConstraints(-1, 0, -1, settingCurrentRunMaxSize);
 
     bool open = true;
@@ -294,6 +295,8 @@ void renderCurrentRun()
 
     UI::End();
 
+    UI::PopStyleColor(); // Font color
+    UI::PopStyleColor(); // Background color
     UI::PopFontSize();
 }
 
@@ -382,7 +385,7 @@ class CurrentRunRenderRow
 class CurrentRunRenderCell
 {
     string m_Value = "";
-    vec4 m_FontColor = vec4(1, 1, 1, 1);
+    vec4 m_FontColor = settingColorDefault;
 }
 
 

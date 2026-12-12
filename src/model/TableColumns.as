@@ -705,7 +705,9 @@ class ReplayColumn : TableColumn
 
         if (ghostToggleEnabled)
         {
+            UI::PushStyleColor(UI::Col::Text, settingColorDefault);
             UI::Text(ghostIcon);
+            UI::PopStyleColor();
             if (UI::IsItemClicked())
             {
                 // The event is sent twice when using the leaderboard
@@ -715,7 +717,7 @@ class ReplayColumn : TableColumn
         }
         else
         {
-            UI::PushStyleColor(UI::Col::Text, vec4(0.66f, 0.66f, 0.66f, 1.0f));
+            UI::PushStyleColor(UI::Col::Text, GetDisabledColor());
             UI::Text(ghostIcon);
             UI::PopStyleColor();
         }
@@ -725,7 +727,9 @@ class ReplayColumn : TableColumn
 
         // Replay Toggle
         const auto replayIcon = (g_State.m_ActiveReplay == playerId) ? Icons::Stop : Icons::Play;
+        UI::PushStyleColor(UI::Col::Text, settingColorDefault);
         UI::Text(replayIcon);
+        UI::PopStyleColor();
         if (UI::IsItemClicked())
         {
             MLHook::Queue_SH_SendCustomEvent("TMGame_Record_SpectateGhost", {playerId});

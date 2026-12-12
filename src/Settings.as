@@ -28,10 +28,13 @@ bool settingDisplayLeaderboardTitleBar = false;
 [Setting name="Maximum Size" description="Maximum size of the leaderboard window" category="Leaderboard - Window" min=0 max=1000]
 int settingDisplayLeaderboardMaxSize = 300;
 
-[Setting name="Background Transparency" description="Transparency of the leaderboard background" category="Leaderboard - Window" min=0.0f max=1.0f]
-float settingLeaderboardBackgroundTransparency = 1.0f;
+[Setting name="Background Color" description="Background color of the leaderboard window" color category="Leaderboard - Window"]
+vec4 settingLeaderboardBackgroundColor = vec4(0.0f, 0.0f, 0.0f, 1.0f);
 
-[Setting name="Font Size" description="Font size for the leaderboard and current run info" category="Leaderboard - Window" min=1 max=64]
+[Setting name="Font Color" description="Font color of the leaderboard" color category="Leaderboard - Window"]
+vec4 settingLeaderboardFontColor = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+
+[Setting name="Font Size" description="Font size for the leaderboard" category="Leaderboard - Window" min=1 max=64]
 int settingLeaderboardFontSize = 16;
 
 [Setting name="Display Map Name" description="Show the map name in the leaderboard UI" category="Leaderboard - Window"]
@@ -144,6 +147,9 @@ uint settingNumberUnbeatenMedals = 6;
 bool settingLeaderboardPastGlobalPosition = true;
 
 // Category Colors
+[Setting name="Color Default" description="Default color of all values. Is overwritten by the settings below" color category="Colors"]
+vec4 settingColorDefault = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+
 [Setting name="Color Delta Better" description="Color for deltas that are better than the comparison time" color category="Colors"]
 vec3 settingColorDeltaBetter = vec3(0.47f, 0.47f, 1.0f);
 
@@ -175,8 +181,11 @@ bool settingCurrentRunDisplayTitleBar = false;
 [Setting name="Maximum Size" description="Maximum size of the current run window" category="Current Run - Window" min=0 max=1000]
 int settingCurrentRunMaxSize = 120;
 
-[Setting name="Background Transparency" description="Transparency of the current run info" category="Current Run - Window" min=0.0f max=1.0f]
-float settingCurrentRunBackgroundTransparency = 1.0f;
+[Setting name="Background Color" description="Background color of the current run window" color category="Current Run - Window"]
+vec4 settingCurrentRunBackgroundColor = vec4(0.0f, 0.0f, 0.0f, 1.0f);
+
+[Setting name="Font Color" description="Font color of the current run info" color category="Current Run - Window"]
+vec4 settingCurrentRunFontColor = vec4(1.0f, 1.0f, 1.0f, 1.0f);
 
 [Setting name="Font Size" description="Font size for the leaderboard and current run info" category="Current Run - Window" min=1 max=64]
 int settingCurrentRunFontSize = 16;
@@ -209,14 +218,17 @@ bool settingStatisticsShow = false;
 [Setting name="Hide With UI" description="Hide the statistics window when the game UI is hidden" category="Statistics"]
 bool settingStatisticsHideWithUi = true;
 
-[Setting name="Font Size" description="Font size for the statistics window" category="Statistics" min=1 max=64]
-int settingStatisticFontSize = 16;
-
 [Setting name="Display Title Bar" description="Show the title bar" category="Statistics"]
 bool settingStatisticsDisplayTitleBar = true;
 
-[Setting name="Background Transparency" description="Transparency of the statistics background" category="Statistics" min=0.0f max=1.0f]
-float settingStatisticsBackgroundTransparency = 1.0f;
+[Setting name="Background Color" description="Background color of the statistics window" color category="Statistics"]
+vec4 settingStatisticsBackgroundColor = vec4(0.0f, 0.0f, 0.0f, 1.0f);
+
+[Setting name="Font Color" description="Font color of the statistics" color category="Statistics"]
+vec4 settingStatisticsFontColor = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+
+[Setting name="Font Size" description="Font size for the statistics window" category="Statistics" min=1 max=64]
+int settingStatisticFontSize = 16;
 
 [Setting name="Average Interval" description="Number of runs to average over for the statistics" category="Statistics" min=1 max=100]
 uint settingsStatisticsAverageInterval = 10;
