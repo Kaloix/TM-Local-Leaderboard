@@ -487,6 +487,14 @@ void RenderLeaderboardTable()
             UI::TableNextColumn();
             const int columnIndex = g_TableColumns[i].GetType();
             UI::Text(g_LeaderboardRenderData.m_HeaderRow[columnIndex]);
+
+            if (UI::IsItemHovered())
+            {
+                UI::BeginTooltip();
+                UI::Text(g_TableColumns[i].GetName());
+                UI::EndTooltip();
+            }
+
         }
     }
 

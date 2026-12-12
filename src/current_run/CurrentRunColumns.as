@@ -33,6 +33,12 @@ class CurrentRunColumn
         return "<ID>";
     }
 
+    string GetDisplayName() const
+    {
+        LogWarning("Calling on base class!");
+        return "<Missing>";
+    }
+
     string GetHeaderValue() const
     {
         LogWarning("Calling on base class!");
@@ -69,6 +75,11 @@ class CurrentRunColumn
 class CurrentRunTime : CurrentRunColumn
 {
     string GetId() const override
+    {
+        return "Time";
+    }
+
+    string GetDisplayName() const override
     {
         return "Time";
     }
@@ -115,6 +126,11 @@ class CurrentRunTimeNr : CurrentRunColumn
         return "TimeNoRespawn";
     }
 
+    string GetDisplayName() const override
+    {
+        return "Copium Time";
+    }
+
     string GetHeaderValue() const override
     {
         return Icons::FastForward;
@@ -151,6 +167,11 @@ class CurrentRunTimeNr : CurrentRunColumn
 class CurrentRunSpeed : CurrentRunColumn
 {
     string GetId() const override
+    {
+        return "Speed";
+    }
+
+    string GetDisplayName() const override
     {
         return "Speed";
     }
@@ -197,6 +218,11 @@ class CurrentRunCpTime : CurrentRunColumn
         return "CheckpointTime";
     }
 
+    string GetDisplayName() const override
+    {
+        return "Checkpoint Time";
+    }
+
     string GetHeaderValue() const override
     {
         return Icons::FlagCheckered;
@@ -235,6 +261,11 @@ class CurrentRunCpTimeNr : CurrentRunColumn
     string GetId() const override
     {
         return "CheckpointTimeNoRespawn";
+    }
+
+    string GetDisplayName() const override
+    {
+        return "Copium Checkpoint Time";
     }
 
     string GetHeaderValue() const override
@@ -277,6 +308,11 @@ class CurrentRunNumberRespawns : CurrentRunColumn
     string GetId() const override
     {
         return "NumberRespawns";
+    }
+
+    string GetDisplayName() const override
+    {
+        return "Number Respawns";
     }
 
     string GetHeaderValue() const override

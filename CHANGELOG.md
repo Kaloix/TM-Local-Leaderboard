@@ -12,8 +12,8 @@ All notable changes to this project will be documented in this file.
 - Added option to show the comparison target of unreached CPs in the current run table
 
 ### Changed
-- Changed display player name of custom entires to the actual player who drove the referenced run
-- Improved table headers of the leaderboard, details window and current run (removed background, use icons of global position history)
+- Changed display player name of custom entries to the actual player who drove the referenced run
+- Improved table headers of the leaderboard, details window and current run (removed background, show name column name on hover, use icons of global position history)
 - Improved structure of details window
 - Moved settings for current run columns into plugin menu
 - Improved icons in the plugin menu

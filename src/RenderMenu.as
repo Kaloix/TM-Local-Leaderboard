@@ -378,7 +378,7 @@ void RenderCurrentRunColumnsMenu()
 
         // Name
         UI::TableNextColumn();
-        UI::Text(column.GetHeaderValue());
+        UI::Text(column.GetHeaderValue() + " " + column.GetDisplayName());
 
         // Activation
         UI::TableNextColumn();

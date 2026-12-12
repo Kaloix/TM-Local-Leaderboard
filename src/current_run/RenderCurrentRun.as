@@ -66,27 +66,40 @@ void PrepareCurrentRun()
 void PrepareCurrentRunHeader(CurrentRunRenderData &inout renderData)
 {
     if (settingCurrentRunShowCp)
+    {
         renderData.m_HeaderRow.InsertLast("CP");
+        renderData.m_ColumnDisplayName.InsertLast("Checkpoint Number");
+    }
+
     if (settingCurrentRunShowPosition)
+    {
         renderData.m_HeaderRow.InsertLast(Icons::Trophy);
+        renderData.m_ColumnDisplayName.InsertLast("Position");
+    }
 
     for (uint col = 0; col < g_AllCurrentRunColumns.Length; ++col)
     {
         const auto @column = @g_AllCurrentRunColumns[col];
         string icon = column.GetHeaderValue();
+        const string displayName = column.GetDisplayName();
 
         if (column.m_ShowValue)
         {
             renderData.m_HeaderRow.InsertLast(icon);
+            renderData.m_ColumnDisplayName.InsertLast(displayName);
             icon = "";
         }
         if (column.m_ShowDelta)
         {
             renderData.m_HeaderRow.InsertLast(icon);
+            renderData.m_ColumnDisplayName.InsertLast(displayName);
             icon = "";
         }
         if (column.m_ShowPos)
+        {
             renderData.m_HeaderRow.InsertLast(icon);
+            renderData.m_ColumnDisplayName.InsertLast(displayName);
+        }
     }
 }
 
@@ -301,7 +314,16 @@ void renderCurrentRunInfo()
         for (uint i = 0; i < g_CurrentRunRenderData.m_HeaderRow.Length; ++i)
         {
             UI::TableNextColumn();
-            UI::Text(g_CurrentRunRenderData.m_HeaderRow[i]);
+
+            const auto headerValue = g_CurrentRunRenderData.m_HeaderRow[i];
+            UI::Text(headerValue);
+
+            if (headerValue != "" && UI::IsItemHovered())
+            {
+                UI::BeginTooltip();
+                UI::Text(g_CurrentRunRenderData.m_ColumnDisplayName[i]);
+                UI::EndTooltip();
+            }
         }
     }
 
@@ -347,6 +369,7 @@ void RenderCpsForLap()
 class CurrentRunRenderData
 {
     array<string> m_HeaderRow;
+    array<string> m_ColumnDisplayName;
     array<CurrentRunRenderRow @> m_Rows;
 }
 
