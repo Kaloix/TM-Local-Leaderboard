@@ -20,8 +20,8 @@ void StatisticsOnSettingsChanged()
 
     if (settingStatisticsShow)
     {
-        g_StatisticsRenderer.Init();
         Enable();
+        g_StatisticsRenderer.Init();
     }
     else
     {
