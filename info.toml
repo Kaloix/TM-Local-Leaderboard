@@ -2,7 +2,7 @@
 name = "Local Records"
 author = "Kaloix27"
 category = "Race"
-version = "0.2.1"
+version = "0.3.0"
 
 [script]
 dependencies = ["MLFeedRaceData", "NadeoServices", "VehicleState"]
