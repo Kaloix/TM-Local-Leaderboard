@@ -313,7 +313,7 @@ void InitCheckpointComparisons()
 
 void addPreviousPb()
 {
-    if (!settingDataAddPb || g_State.m_Leaderboard.m_Entries.Length > 0)
+    if (!settingDataAddPb)
     {
         return;
     }
@@ -322,19 +322,28 @@ void addPreviousPb()
     const auto @player = @raceData.GetPlayer_V4(MLFeed::LocalPlayersName);
 
     if (player.BestTime <= 0)
-    {
         return;
+
+    if (g_State.m_Leaderboard.m_Entries.Length > 0)
+    {
+        LeaderboardEntry@ best = @g_State.m_Leaderboard.m_Entries[0];
+        if (best.m_Time == player.BestTime)
+            best.m_IsGlobalPb = true;
+    }
+    else
+    {
+        g_State.m_Leaderboard.m_TotalNumberFinishes = 1;
+        g_State.m_Leaderboard.m_TotalNumberSessions = 1;
+
+        auto entry = LeaderboardEntry();
+        entry.m_PlayerName = player.Name;
+        entry.m_Time = player.BestTime;
+        entry.m_ScoreNumber = 1;
+        entry.m_SessionNumber = 1;
+        entry.m_IsGlobalPb = true;
+        g_State.m_Leaderboard.AddNewEntry(entry);
     }
 
-    g_State.m_Leaderboard.m_TotalNumberFinishes = 1;
-    g_State.m_Leaderboard.m_TotalNumberSessions = 1;
-
-    auto entry = LeaderboardEntry();
-    entry.m_PlayerName = player.Name;
-    entry.m_Time = player.BestTime;
-    entry.m_ScoreNumber = 1;
-    entry.m_SessionNumber = 1;
-    g_State.m_Leaderboard.AddNewEntry(entry);
 }
 
 void addMedals()

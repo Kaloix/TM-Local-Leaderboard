@@ -206,6 +206,8 @@ Json::Value serializeLeaderboardEntry(const LeaderboardEntry&in entry)
         entryObj[IO_KEY::IS_STARRED] = entry.m_IsStarred;
     if (entry.m_ReplayName != "")
         entryObj[IO_KEY::REPLAY_NAME] = entry.m_ReplayName;
+    if (entry.m_IsGlobalPb)
+        entryObj[IO_KEY::IS_GLOBAL_PB] = entry.m_IsGlobalPb;
 
 
     // Checkpoints
@@ -279,6 +281,8 @@ LeaderboardEntry @deserializeLeaderboardEntry(const Json::Value&in entryObj)
         entry.m_IsStarred = entryObj[IO_KEY::IS_STARRED];
     if (entryObj.HasKey(IO_KEY::REPLAY_NAME))
         entry.m_ReplayName = entryObj[IO_KEY::REPLAY_NAME];
+    if (entryObj.HasKey(IO_KEY::IS_GLOBAL_PB))
+        entry.m_IsGlobalPb = entryObj[IO_KEY::IS_GLOBAL_PB];
 
     
     int timeFromStart = 0;
@@ -662,6 +666,7 @@ const string CURRENT_REGION = "cr";
 const string GLOBAL_NUMBER_PLAYERS = "gnp";
 const string GLOBAL_POSITION_HISTORY = "gph";
 const string ID = "id";
+const string IS_GLOBAL_PB = "igp";
 const string IS_STARRED = "is";
 const string LAPS = "l";
 const string NUMBER_RESPAWNS = "nr";

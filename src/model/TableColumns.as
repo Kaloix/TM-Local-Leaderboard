@@ -655,7 +655,7 @@ class ReplayColumn : TableColumn
             return;
 
 
-        if (renderRow.m_IsPlayerBest)
+        if (renderRow.m_Entry.m_IsGlobalPb)
             PbReplay();
 #if SIG_SCHOOL
         // Spectating replays is only allowed in school mode

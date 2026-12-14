@@ -43,6 +43,9 @@ class Leaderboard
         entry.m_TimeInTotal = m_TotalTime;
         entry.m_TimeInSession = g_State.GetSessionTime();
 
+        if (entry.m_Time < player.BestTime)
+            entry.m_IsGlobalPb = true;
+
         // Deep copy checkpoint and lap data so the stored run stays immutable when the current run updates.
         for (uint i = 0; i < g_State.m_CurrentCheckpoints.Length; ++i)
         {
@@ -296,6 +299,9 @@ class Leaderboard
     {
         entry.m_WasPersonalBest = true;
         InitPositionForEntryAsync(@entry);
+
+        if (m_FastestRun !is null)
+            m_FastestRun.m_IsGlobalPb = false;
         @m_FastestRun = @entry;
 
         if (m_FastestCopiumRun !is null && m_FastestRun.m_Time <= m_FastestCopiumRun.m_TimeNoRespawn)
@@ -627,6 +633,10 @@ class LeaderboardEntry
      * The global rank for custom positions.
      */
     uint m_GlobalPosition = 0;
+    /**
+     * Whether this entry corresponds to the online PB.
+     */
+    bool m_IsGlobalPb = false;
 
     int64 m_TimeStamp = 0;
     int m_Time = 0;
