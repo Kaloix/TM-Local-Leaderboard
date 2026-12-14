@@ -1,3 +1,5 @@
+#if SIG_DEVELOPER
+
 namespace LocalRecords::Tests
 {
 
@@ -94,3 +96,5 @@ void TestSorting(Tests::Context@ ctx)
 }
 
 }
+
+#endif
