@@ -8,7 +8,7 @@ void SaveReplayIf(LeaderboardEntry &inout entry)
 
     if (settingDataSaveReplayCopium)
     {
-        if (entry.m_Id == g_State.m_Leaderboard.m_FastestCopiumRun.m_Id)
+        if (g_State.m_Leaderboard.m_FastestCopiumRun !is null && g_State.m_Leaderboard.m_NewestCopiumRun is g_State.m_Leaderboard.m_FastestCopiumRun)
             SaveReplay(g_State.m_Leaderboard.m_FastestCopiumRun);
     }
 }
@@ -305,7 +305,7 @@ string GetReplayPath(const LeaderboardEntry &in entry)
         IO::CreateFolder(replayPath);
 
     
-    string replayName = g_State.m_CurrentMapName + " - " + formatTimestamp(entry.m_TimeStamp) + "-" + (entry.m_Type == LeaderboardEntryType::ScoreCopium ? "Copium:" : "")  + Time::Format(entry.GetDisplayTime()) + "-(" + entry.m_Id + ")";
+    string replayName = g_State.m_CurrentMapName + " - " + formatTimestamp(entry.m_TimeStamp) + "-" + (entry.m_Type == LeaderboardEntryType::ScoreCopium ? "Copium_" : "")  + Time::Format(entry.GetDisplayTime()) + "-(" + entry.m_Id + ")";
 
     return replayPath + "/" + replayName;
 }

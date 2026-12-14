@@ -79,6 +79,7 @@ class Leaderboard
         if (m_NewestRun.m_NumberRespawns > 0)
         {
             @m_NewestCopiumRun = LeaderboardEntry(m_NewestRun);
+            m_NewestCopiumRun.m_Id = NewCopiumEntryId();
             m_NewestCopiumRun.m_Type = LeaderboardEntryType::ScoreCopium;
             m_NewestCopiumRun.m_Rank = 0;
             setMedal(m_NewestCopiumRun);
@@ -322,33 +323,35 @@ class Leaderboard
 
     void SetFastestCopiumRun(LeaderboardEntry @entry)
     {
-        if (m_NewestCopiumRun !is entry)
+        if (entry is m_NewestRun && m_NewestCopiumRun !is null)
+        {
+            @m_FastestCopiumRun = @m_NewestCopiumRun;
+        }
+        else
         {
             @m_FastestCopiumRun = LeaderboardEntry(entry);
+            m_FastestCopiumRun.m_Id = NewCopiumEntryId();
             m_FastestCopiumRun.m_Type = LeaderboardEntryType::ScoreCopium;
             m_FastestCopiumRun.m_Rank = 0;
             setMedal(m_FastestCopiumRun);
             InitPositionForEntryAsync(@m_FastestCopiumRun);
         }
-        else
-        {
-            @m_NewestCopiumRun = @entry;
-        }
     }
 
     void SetSessionFastestCopiumRun(LeaderboardEntry @entry)
     {
-        if (m_NewestCopiumRun !is entry)
+        if (entry is m_NewestRun && m_NewestCopiumRun !is null)
+        {
+            @m_SessionFastestCopiumRun = @m_NewestCopiumRun;
+        }
+        else
         {
             @m_SessionFastestCopiumRun = LeaderboardEntry(entry);
+            m_SessionFastestCopiumRun.m_Id = NewCopiumEntryId();
             m_SessionFastestCopiumRun.m_Type = LeaderboardEntryType::ScoreCopium;
             m_SessionFastestCopiumRun.m_Rank = 0;
             setMedal(m_SessionFastestCopiumRun);
             InitPositionForEntryAsync(@m_SessionFastestCopiumRun);
-        }
-        else
-        {
-            @m_NewestCopiumRun = @entry;
         }
     }
 
@@ -603,6 +606,15 @@ class Leaderboard
         
     }
 
+}
+
+int64 g_LastCopiumEntryId = 0;
+
+int64 NewCopiumEntryId()
+{
+    const int64 id = -int64(Time::get_Stamp());
+    g_LastCopiumEntryId = id < g_LastCopiumEntryId ? id : g_LastCopiumEntryId - 1;
+    return g_LastCopiumEntryId;
 }
 
 class LeaderboardEntry

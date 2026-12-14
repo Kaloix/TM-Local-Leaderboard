@@ -659,7 +659,7 @@ class ReplayColumn : TableColumn
             PbReplay();
 #if SIG_SCHOOL
         // Spectating replays is only allowed in school mode
-        else if (renderRow.m_Entry.m_Type == LeaderboardEntryType::Score)
+        else if (renderRow.m_Entry.m_Type == LeaderboardEntryType::Score || renderRow.m_Entry.m_Type == LeaderboardEntryType::ScoreCopium)
             SavedReplay(@renderRow.m_Entry);
 #endif
         else
