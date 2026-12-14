@@ -16,6 +16,9 @@ void SaveReplayIf(LeaderboardEntry &inout entry)
 void SaveReplay(LeaderboardEntry &inout entry)
 {
     CSmArenaRulesMode @playgroundScript = GetPlaygroundScript();
+    if (playgroundScript is null)
+        return;
+
     CSmScriptPlayer @playerScript = GetPlayerScript();
 
     CGameGhostScript @ghost = playgroundScript.Ghost_RetrieveFromPlayer(playerScript);
