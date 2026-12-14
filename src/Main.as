@@ -68,6 +68,7 @@ void Init()
 
 void Shutdown()
 {
+    ExitSpectatorModeNow();
     UnloadAllGhosts();
     UnloadHooks();
     LogDebug("Local Records plugin shutting down.");
@@ -161,8 +162,9 @@ void Update(float dt)
 
     CurrentRun::OnUpdate();
 
-    // Determine if the replay has stopped
-    if (g_State.m_ActiveReplay != "")
+    // Determine if the replay has stopped. Not for saved replays: their ghost is
+    // not a player, and spectating them is stopped by the plugin itself.
+    if (g_State.m_ActiveReplay != "" && !IsSpectatingLocalReplay())
     {
         auto @currentReplay = VehicleState::GetViewingPlayer();
         if (currentReplay is null)

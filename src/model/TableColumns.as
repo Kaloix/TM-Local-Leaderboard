@@ -760,7 +760,6 @@ class ReplayColumn : TableColumn
             }
             else
             {
-                // Spectate does not work currently
                 if (g_State.m_ActiveReplay == playerId)
                     StopSpectateGhost(entry);
                 else

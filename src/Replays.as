@@ -59,8 +59,17 @@ void UnloadGhost(const string &in entryId)
     if(!g_State.m_EntryIdToGhostId.Get(entryId, ghostId))
         return;
 
+    // Unloading the spectated ghost: stop spectating first. The ghost is
+    // removed by the spectate loop once Trackmania has left spectator mode.
+    if (g_State.m_ActiveReplay == entryId && g_SpectateEntryId == entryId)
+    {
+        StopSpectateGhost(entryId);
+        return;
+    }
+
     CSmArenaRulesMode @playgroundScript = GetPlaygroundScript();
-    playgroundScript.Ghost_Remove(ghostId);
+    if (playgroundScript !is null)
+        playgroundScript.Ghost_Remove(ghostId);
 
     g_State.m_EntryIdToGhostId.Delete("" + entryId);
     const int ghostIndex = g_State.m_ActiveGhosts.Find("" + entryId);
@@ -83,30 +92,196 @@ void UnloadAllGhosts()
     UnloadAllGhosts(ghosts);
 }
 
+// Spectating a saved replay piggybacks on Trackmania's own record spectating
+// of the player's PB ghost: the game mode then handles spectator mode, ghost
+// timing, its back button and respawning the car afterwards. We only point the
+// camera at our ghost instead of the PB ghost while the mode is spectating.
+string g_SpectateEntryId = "";     // entry of the spectated saved replay, "" if none
+MwId g_SpectateGhostId;            // its ghost instance
+bool g_SpectateStopRequested = false;
+bool g_SpectateLoopRunning = false;
+
+void SendSpectatePbEvent()
+{
+    // Same event as the record widget's spectate button; it toggles spectating
+    MLHook::Queue_SH_SendCustomEvent("TMGame_Record_SpectateGhost", {g_State.m_PlayerWebServicesId});
+}
+
 void SpectateGhost(const LeaderboardEntry &in entry)
 {
     if (entry.m_ReplayName == "")
         return;
 
-    MwId ghostId;
-    if (!g_State.m_EntryIdToGhostId.Get("" + entry.m_Id, ghostId))
-        ghostId = LoadGhost(entry);
-
-    auto @app = GetApp();
-    auto @client = app.Network.ClientManiaAppPlayground;
-    if (client is null)
+    CSmArenaRulesMode @playgroundScript = GetPlaygroundScript();
+    if (playgroundScript is null || playgroundScript.UIManager is null)
+        return;
+    if (g_State.m_PlayerWebServicesId == "")
+    {
+        LogWarning("Cannot spectate replay: player account id unknown");
+        return;
+    }
+    // Still waiting for the previous spectate to end
+    if (g_SpectateStopRequested)
         return;
 
-    client.ClientUI.Spectator_SetForcedTarget_Ghost(ghostId);
-    app.Network.PlaygroundClientScriptAPI.SetWantedSpectatorCameraType(CGamePlaygroundClientScriptAPI::ESpectatorCameraType::FollowForced);
-    g_State.m_ActiveReplay = "" + entry.m_Id;
+    const string entryId = "" + entry.m_Id;
+
+    // Is Trackmania already spectating the PB ghost (for us or by itself)?
+    // Then sending the event again would toggle spectating off.
+    const bool modeSpectatingPb = g_SpectateEntryId != ""
+        || g_State.m_ActiveReplay == g_State.m_PlayerWebServicesId;
+
+    // Switching from another saved replay: drop its ghost, keep spectating
+    if (g_SpectateEntryId != "" && g_SpectateEntryId != entryId)
+    {
+        const string previousEntryId = g_SpectateEntryId;
+        g_SpectateEntryId = "";
+        g_State.m_ActiveReplay = "";
+        UnloadGhost(previousEntryId);
+    }
+
+    MwId ghostId;
+    if (!g_State.m_EntryIdToGhostId.Get(entryId, ghostId))
+        ghostId = LoadGhost(entry);
+
+    g_SpectateEntryId = entryId;
+    g_SpectateGhostId = ghostId;
+    g_State.m_ActiveReplay = entryId;
+    // Used by the online replay stop detection in Update(); must not carry over
+    g_State.m_TogglingGhost = false;
+
+    if (!modeSpectatingPb)
+        SendSpectatePbEvent();
+
+    if (!g_SpectateLoopRunning)
+        startnew(SpectateLoop);
+}
+
+void SpectateLoop()
+{
+    g_SpectateLoopRunning = true;
+
+    // 1. Wait for Trackmania to enter spectator mode
+    bool started = false;
+    for (uint frame = 0; frame < 300; ++frame)
+    {
+        yield();
+        CSmArenaRulesMode @playgroundScript = GetPlaygroundScript();
+        if (playgroundScript is null || g_SpectateEntryId == "" || g_SpectateStopRequested)
+            break;
+        if (playgroundScript.UIManager.UIAll.ForceSpectator)
+        {
+            started = true;
+            break;
+        }
+    }
+
+    if (!started)
+    {
+        LogWarning("Trackmania did not start spectating. Spectating saved replays requires a personal best on this map.");
+        FinishSpectate();
+        return;
+    }
+
+    // 2. Keep the camera on our ghost until Trackmania leaves spectator mode,
+    // either through its back button or our stop
+    uint frame = 0;
+    uint stopFrame = 0;
+    bool restartedGhosts = false;
+    while (true)
+    {
+        yield();
+        ++frame;
+
+        CSmArenaRulesMode @playgroundScript = GetPlaygroundScript();
+        // Map left
+        if (playgroundScript is null)
+            break;
+        auto @uiAll = playgroundScript.UIManager.UIAll;
+        if (!uiAll.ForceSpectator)
+            break;
+
+        if (g_SpectateStopRequested)
+        {
+            // Waiting for Trackmania to process the stop event
+            if (++stopFrame == 300)
+            {
+                LogWarning("Trackmania did not stop spectating");
+                break;
+            }
+            continue;
+        }
+
+        if (g_SpectateEntryId == "")
+            continue;
+
+        if (playgroundScript.Ghost_IsVisible(g_SpectateGhostId))
+        {
+            // The mode targets the PB ghost; keep overriding it with ours
+            uiAll.Spectator_SetForcedTarget_Ghost(g_SpectateGhostId);
+        }
+        else if (frame == 60 && !restartedGhosts)
+        {
+            // Fallback in case the mode did not start the ghosts
+            playgroundScript.Ghosts_SetStartTime(playgroundScript.Now);
+            restartedGhosts = true;
+        }
+    }
+
+    FinishSpectate();
+}
+
+// Clears the spectate state and unloads the spectated ghost
+void FinishSpectate()
+{
+    const string entryId = g_SpectateEntryId;
+    g_SpectateEntryId = "";
+    g_SpectateStopRequested = false;
+    g_SpectateLoopRunning = false;
+    if (g_State.m_ActiveReplay == entryId)
+        g_State.m_ActiveReplay = "";
+    if (entryId != "")
+        UnloadGhost(entryId);
 }
 
 void StopSpectateGhost(const LeaderboardEntry &in entry)
 {
-    GetApp().Network.ClientManiaAppPlayground.ClientUI.Spectator_SetForcedTarget_Clear();
-    UnloadGhost(entry);
+    StopSpectateGhost("" + entry.m_Id);
+}
+
+void StopSpectateGhost(const string &in entryId)
+{
+    if (g_SpectateEntryId != entryId)
+    {
+        if (g_State.m_ActiveReplay == entryId)
+            g_State.m_ActiveReplay = "";
+        return;
+    }
+    if (g_SpectateStopRequested)
+        return;
+
+    // Toggle Trackmania's spectating off; it respawns the car. The spectate
+    // loop unloads the ghost once spectator mode has ended.
+    g_SpectateStopRequested = true;
     g_State.m_ActiveReplay = "";
+    SendSpectatePbEvent();
+}
+
+// For plugin shutdown, where coroutines no longer run
+void ExitSpectatorModeNow()
+{
+    if (g_SpectateEntryId == "")
+        return;
+    if (!g_SpectateStopRequested)
+        SendSpectatePbEvent();
+    g_SpectateEntryId = "";
+    g_State.m_ActiveReplay = "";
+}
+
+// True while one of our saved replays (not an online ghost) is spectated
+bool IsSpectatingLocalReplay()
+{
+    return g_SpectateEntryId != "";
 }
 
 string GetReplayPath(const LeaderboardEntry &in entry)

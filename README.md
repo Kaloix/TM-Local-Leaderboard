@@ -34,6 +34,7 @@ The following awesome plugins helped me to find inspirations and implementations
 - [UltimateMedalsExtended](https://openplanet.dev/plugin/ultimatemedalsextended) - Idea of displaying copium times
 - [Best Checkpoints](https://openplanet.dev/plugin/bestcheckpoints) - Idea for showing checkpoint/lap times
 - [Author Time Check](https://openplanet.dev/plugin/authortimecheck) - Code for retrieving the author checkpoint times
+- [Ghosts++](https://openplanet.dev/plugin/ghosts-pp) - Approach for spectating ghosts of saved replays
 
 ## Development
 
