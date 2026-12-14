@@ -29,10 +29,10 @@ bool settingDisplayLeaderboardTitleBar = false;
 int settingDisplayLeaderboardMaxSize = 300;
 
 [Setting name="Background Color" description="Background color of the leaderboard window" color category="Leaderboard - Window"]
-vec4 settingLeaderboardBackgroundColor = vec4(0.0f, 0.0f, 0.0f, 1.0f);
+vec4 settingLeaderboardBackgroundColor = UI::GetStyleColor(UI::Col::WindowBg);
 
 [Setting name="Font Color" description="Font color of the leaderboard" color category="Leaderboard - Window"]
-vec4 settingLeaderboardFontColor = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+vec4 settingLeaderboardFontColor = UI::GetStyleColor(UI::Col::Text);
 
 [Setting name="Font Size" description="Font size for the leaderboard" category="Leaderboard - Window" min=1 max=64]
 int settingLeaderboardFontSize = 16;
@@ -182,10 +182,10 @@ bool settingCurrentRunDisplayTitleBar = false;
 int settingCurrentRunMaxSize = 120;
 
 [Setting name="Background Color" description="Background color of the current run window" color category="Current Run - Window"]
-vec4 settingCurrentRunBackgroundColor = vec4(0.0f, 0.0f, 0.0f, 1.0f);
+vec4 settingCurrentRunBackgroundColor = UI::GetStyleColor(UI::Col::WindowBg);
 
 [Setting name="Font Color" description="Font color of the current run info" color category="Current Run - Window"]
-vec4 settingCurrentRunFontColor = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+vec4 settingCurrentRunFontColor = UI::GetStyleColor(UI::Col::Text);
 
 [Setting name="Font Size" description="Font size for the leaderboard and current run info" category="Current Run - Window" min=1 max=64]
 int settingCurrentRunFontSize = 16;
@@ -222,10 +222,10 @@ bool settingStatisticsHideWithUi = true;
 bool settingStatisticsDisplayTitleBar = true;
 
 [Setting name="Background Color" description="Background color of the statistics window" color category="Statistics"]
-vec4 settingStatisticsBackgroundColor = vec4(0.0f, 0.0f, 0.0f, 1.0f);
+vec4 settingStatisticsBackgroundColor = UI::GetStyleColor(UI::Col::WindowBg);
 
 [Setting name="Font Color" description="Font color of the statistics" color category="Statistics"]
-vec4 settingStatisticsFontColor = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+vec4 settingStatisticsFontColor = UI::GetStyleColor(UI::Col::Text);
 
 [Setting name="Font Size" description="Font size for the statistics window" category="Statistics" min=1 max=64]
 int settingStatisticFontSize = 16;
