@@ -212,8 +212,9 @@ void SpectateLoop()
             continue;
         }
 
+        // Released to another ghost spectated by Trackmania itself
         if (g_SpectateEntryId == "")
-            continue;
+            break;
 
         if (playgroundScript.Ghost_IsVisible(g_SpectateGhostId))
         {
@@ -265,6 +266,16 @@ void StopSpectateGhost(const string &in entryId)
     g_SpectateStopRequested = true;
     g_State.m_ActiveReplay = "";
     SendSpectatePbEvent();
+}
+
+// Trackmania's own leaderboard switched spectating to another ghost: stop
+// overriding the camera and unload our ghost, but keep spectating
+void ReleaseLocalSpectate(const string &in newActiveReplay)
+{
+    const string entryId = g_SpectateEntryId;
+    g_SpectateEntryId = "";
+    g_State.m_ActiveReplay = newActiveReplay;
+    UnloadGhost(entryId);
 }
 
 // For plugin shutdown, where coroutines no longer run

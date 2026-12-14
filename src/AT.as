@@ -168,10 +168,16 @@ class SpectateHook : MLHook::HookMLEventsByType {
 
     void OnEvent(MLHook::PendingEvent@ event) override {
         LogDebug("TMGame_Record_Spectate: " + event.data[0]);
-        // While a saved replay is spectated, Trackmania spectates the PB ghost
-        // underneath; keep the saved replay as the active one
         if (IsSpectatingLocalReplay())
+        {
+            // While a saved replay is spectated, Trackmania spectates the PB
+            // ghost underneath; keep the saved replay as the active one
+            if (event.data[0] == g_State.m_PlayerWebServicesId || event.data[0] == "")
+                return;
+            // Another ghost was picked in Trackmania's leaderboard
+            ReleaseLocalSpectate(event.data[0]);
             return;
+        }
         g_State.m_ActiveReplay = event.data[0];
     }
 }
