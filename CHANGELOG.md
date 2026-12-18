@@ -29,6 +29,7 @@ All notable changes to this project will be documented in this file.
 - Fixed details window not closing when leaving a map
 - Fixed null pointer access when enabling statistics
 - Guarded tests behind developer mode
+- Fixed name conflict of `Tests` namespace
 
 ## [v0.2.1] - 2026-10-04
 

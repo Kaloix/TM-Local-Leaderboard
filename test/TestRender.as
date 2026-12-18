@@ -30,7 +30,7 @@ class MockMedal : Medal
 }
 
 [Test]
-void TestSorting(Tests::Context@ ctx)
+void TestSorting(::Tests::Context@ ctx)
 {
     // Backup settings
     const auto backup = settingLeaderboardSortDirection;
