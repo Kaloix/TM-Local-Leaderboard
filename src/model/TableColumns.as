@@ -351,7 +351,7 @@ class TimeColumn : TableColumn
     {
         return renderRow.m_Entry.GetDisplayTime();
     }
-    bool ShowFractions()
+    bool ShowFractions() const
     {
         return true;
     }
@@ -605,7 +605,7 @@ class TimeSinceColumn : TimeColumn
 
         return (g_State.m_Leaderboard.m_TotalTime - renderRow.m_Entry.m_TimeInTotal);
     }
-    bool ShowFractions() override
+    bool ShowFractions() const override
     {
         return false;
     }
@@ -664,19 +664,19 @@ class ReplayColumn : TableColumn
         }
     }
 
-    void PbReplay()
+    void PbReplay() const
     {
         Replay(g_State.m_PlayerWebServicesId);
     }
 
-    void CustomPositionReplay(const GlobalTimeData@ globalTimeData)
+    void CustomPositionReplay(const GlobalTimeData@ globalTimeData) const
     {
         if (globalTimeData is null || globalTimeData.m_PlayerId == "")
             return;
         Replay(globalTimeData.m_PlayerId);
     }
 
-    void Replay(const string &in playerId)
+    void Replay(const string &in playerId) const
     {
         // Determine if the player ghost is enabled
         const int ghostIndex = g_State.m_ActiveGhosts.Find(playerId);

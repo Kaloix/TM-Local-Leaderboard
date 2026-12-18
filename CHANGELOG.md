@@ -30,6 +30,7 @@ All notable changes to this project will be documented in this file.
 - Fixed null pointer access when enabling statistics
 - Guarded tests behind developer mode
 - Fixed name conflict of `Tests` namespace
+- Fixed methods not declared as `const`
 
 ## [v0.2.1] - 2026-10-04
 
