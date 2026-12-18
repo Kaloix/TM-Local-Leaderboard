@@ -2,6 +2,8 @@
 void Main()
 {
     LocalRecords::Init();
+    // Respawn removal (src/respawn_strip): delete this call to leave it out.
+    LocalRecords::RespawnStrip::Start();
 }
 
 void OnEnabled()

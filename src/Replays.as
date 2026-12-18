@@ -42,7 +42,8 @@ MwId LoadGhost(const LeaderboardEntry &in entry)
     CSmArenaRulesMode @playgroundScript = GetPlaygroundScript();
     CGameDataFileManagerScript @fileManager = cast<CGameDataFileManagerScript>(playgroundScript.DataFileMgr);
 
-    CWebServicesTaskResult_GhostListScript@ ghostList = fileManager.Replay_Load(entry.m_ReplayName);
+    // Respawn removal (src/respawn_strip): use entry.m_ReplayName to leave it out.
+    CWebServicesTaskResult_GhostListScript@ ghostList = fileManager.Replay_Load(RespawnStrip::ReplayToLoad(entry));
     ghostId = playgroundScript.Ghost_Add(ghostList.Ghosts[0], true);
 
     g_State.m_ActiveGhosts.InsertLast("" + entry.m_Id);
